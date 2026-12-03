@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leak Cost Calculator for Tyler, TX Homes | Embed Version</title><meta name="description" content="Embeddable calculator that estimates what a household water leak costs at Tyler, TX water and sewer rates."><meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tylerleakrepairpros.com/embed/leak-cost-calculator/">
+<style>
+body{margin:0;padding:14px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#12302f;background:transparent;font-size:16px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+select,input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;border:1.5px solid #b9d6d2;border-radius:8px;font:inherit}
+button{width:100%;margin-top:14px;min-height:48px;border:0;border-radius:999px;background:#c2410c;color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
+.out{display:none;margin-top:14px;border:2px solid #0f766e;border-radius:12px;padding:14px;background:#f0faf8}
+.out.show{display:block}
+.big{font-size:1.6rem;font-weight:900;margin:0}
+.cta{display:block;text-align:center;margin-top:10px;background:#c2410c;color:#fff;border-radius:999px;padding:12px;font-weight:800;text-decoration:none}
+.pw{text-align:center;font-size:.85rem;margin-top:12px}
+.pw a{color:#115e59}
+.hidden{display:none}
+</style></head><body>
+<label for="et">Leak type</label><select id="et"><option value="drip">Dripping faucet</option><option value="toilet">Running toilet</option><option value="trickle">Steady trickle</option><option value="sprinkler">Irrigation leak</option></select>
+<div id="ed"><label for="edpm">Drips per minute</label><input type="number" id="edpm" value="60" min="1" max="600"></div>
+<div id="eto" class="hidden"><label for="egpd">Gallons per day</label><input type="number" id="egpd" value="480" min="1" max="3000"></div>
+<div id="egw" class="hidden"><label for="egph">Gallons per hour</label><input type="number" id="egph" value="5" min="0.1" step="0.1"></div>
+<button type="button" id="ego">Calculate cost</button>
+<div class="out" id="eout" aria-live="polite"></div>
+<p class="pw">Powered by <a href="https://tylerleakrepairpros.com/" target="_blank">Tyler Leak Repair Experts</a></p>
+<script>(function(){
+var $=function(i){return document.getElementById(i);};
+$("et").addEventListener("change",function(){var t=$("et").value;$("ed").classList.toggle("hidden",t!=="drip");$("eto").classList.toggle("hidden",t!=="toilet");$("egw").classList.toggle("hidden",!(t==="trickle"||t==="sprinkler"));});
+$("ego").addEventListener("click",function(){var t=$("et").value,g=0;
+ if(t==="drip"){g=(parseFloat($("edpm").value)||0)*1440/15140;}else if(t==="toilet"){g=parseFloat($("egpd").value)||480;}else{g=(parseFloat($("egph").value)||0)*24;}
+ var m=g*30.44,c=m/1000*7.85;
+ $("eout").innerHTML="<p class=\"big\">"+Math.round(g).toLocaleString()+" gallons a day</p><p>About $"+c.toFixed(2)+" a month at Tyler water and sewer rates.</p><a class=\"cta\" href=\"tel:+19036515125\">Call (903) 651-5125</a>";
+ $("eout").className="out show";});
+})();</script>
+</body></html>
